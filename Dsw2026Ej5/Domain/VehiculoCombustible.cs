@@ -25,9 +25,15 @@ public class VehiculoCombustible: Vehiculo
     {
         return litrosExtra;
     }
-
+        
     public override double CalcularConsumo(double kilometros)
     {
-        return kilometros * kilometrosPorLitro;
+        double total = kilometros / kilometrosPorLitro;
+        int antiguedad = 2026 - this.anio;
+        if (antiguedad > 5)
+        {
+            total += (kilometros / 15) * litrosExtra;
+        }
+        return total;
     }
 }
